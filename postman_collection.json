@@ -1,0 +1,339 @@
+{
+  "info": {
+    "_postman_id": "77f65e4d-b60b-47cf-a281-485781a0f926",
+    "name": "Indian Motorcycle Showroom API",
+    "description": "Postman collection for the Indian Motorcycle Showroom Spring Boot API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "motorcycleId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "testRideId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Get health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Motorcycles",
+      "item": [
+        {
+          "name": "Get all motorcycles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/motorcycles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "motorcycles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get motorcycles by category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/motorcycles?category=Cruiser",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "motorcycles"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Cruiser"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search motorcycles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/motorcycles?search=Scout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "motorcycles"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Scout"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get motorcycle by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/motorcycles/{{motorcycleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "motorcycles", "{{motorcycleId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create motorcycle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (pm.response.code === 201 && response.id) {",
+                  "    pm.collectionVariables.set('motorcycleId', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Indian Scout Bobber\",\n  \"category\": \"Cruiser\",\n  \"engineCc\": 1133,\n  \"horsepower\": 105,\n  \"torqueNm\": 108,\n  \"price\": 169999.00,\n  \"color\": \"Black Metallic\",\n  \"stockQuantity\": 3,\n  \"imageUrl\": \"https://example.com/scout-bobber.jpg\",\n  \"description\": \"A modern cruiser with classic styling.\",\n  \"featured\": true,\n  \"modelYear\": 2026\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/motorcycles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "motorcycles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update motorcycle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Indian Scout Bobber\",\n  \"category\": \"Cruiser\",\n  \"engineCc\": 1133,\n  \"horsepower\": 105,\n  \"torqueNm\": 108,\n  \"price\": 174999.00,\n  \"color\": \"Stealth Gray\",\n  \"stockQuantity\": 2,\n  \"imageUrl\": \"https://example.com/scout-bobber.jpg\",\n  \"description\": \"Updated motorcycle details.\",\n  \"featured\": true,\n  \"modelYear\": 2026\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/motorcycles/{{motorcycleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "motorcycles", "{{motorcycleId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete motorcycle",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/motorcycles/{{motorcycleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "motorcycles", "{{motorcycleId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Test rides",
+      "item": [
+        {
+          "name": "Get all test rides",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/test-rides",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "test-rides"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create test ride",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (pm.response.code === 201 && response.id) {",
+                  "    pm.collectionVariables.set('testRideId', response.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motorcycleId\": {{motorcycleId}},\n  \"customerName\": \"Prashik Patil\",\n  \"customerEmail\": \"prashik@example.com\",\n  \"customerPhone\": \"9876543210\",\n  \"preferredDate\": \"2026-12-28\",\n  \"preferredTime\": \"10:00 AM\",\n  \"showroomLocation\": \"Pune Showroom\",\n  \"notes\": \"Please arrange a test ride.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/test-rides",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "test-rides"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update test ride status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/test-rides/{{testRideId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "test-rides", "{{testRideId}}", "status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete test ride",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/test-rides/{{testRideId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "test-rides", "{{testRideId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inquiries",
+      "item": [
+        {
+          "name": "Get all inquiries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inquiries"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Prashik Patil\",\n  \"customerEmail\": \"prashik@example.com\",\n  \"customerPhone\": \"9876543210\",\n  \"subject\": \"Motorcycle availability\",\n  \"message\": \"Please share the available motorcycle models and prices.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inquiries"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
