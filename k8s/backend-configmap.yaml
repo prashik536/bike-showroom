@@ -4,5 +4,6 @@ metadata:
   name: backend-config
 data:
   SERVER_PORT: "8080"
-  SPRING_DATASOURCE_URL: "jdbc:postgresql://3.14.254.43:5432/prashikdb?TimeZone=UTC"
-  SPRING_DATASOURCE_USERNAME: "prashik"
+  DB_HOST: "18.218.77.12"
+  DB_PORT: "5432"
+  DB_NAME: "mydb"
